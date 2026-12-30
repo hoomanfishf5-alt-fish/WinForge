@@ -7,11 +7,11 @@ Not affiliated with that project.
 **Status:** the Windows build and engine tests pass in GitHub Actions. Nobody has launched the app or
 tried its changes on a real PC yet.
 
-## Get a build (no Visual Studio needed)
+## Download
 
-1. Open the **Actions** tab, then the latest successful `build` run.
-2. Download the `WinForge-win-x64` artifact (you need to be signed in to GitHub).
-3. Unzip it on a PC and run `WinForge.exe`.
+Download `WinForge-win-x64.zip` from the
+[continuous release](https://github.com/hoomanfishf5-alt-fish/WinForge/releases/tag/continuous),
+unzip it and run `WinForge.exe`. It is rebuilt on every push to `main`.
 
 Or locally, with the .NET 10 SDK: `dotnet publish src/WinForge.App -c Release -r win-x64 -p:Platform=x64`
 

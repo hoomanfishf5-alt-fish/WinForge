@@ -1,5 +1,7 @@
 name: build
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: windows-latest
@@ -16,3 +18,34 @@ jobs:
         with:
           name: WinForge-win-x64
           path: out/WinForge
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: continuous-release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: continuous
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: WinForge-win-x64
+          path: WinForge
+      - name: Package
+        run: |
+          zip -qr WinForge-win-x64.zip WinForge
+          sha256sum WinForge-win-x64.zip > WinForge-win-x64.zip.sha256
+      - name: Publish continuous release
+        run: |
+          notes="Automatic build of ${GITHUB_SHA::7} from main. Untested pre-release: try it in a virtual machine first. Unzip and run WinForge.exe (needs administrator rights)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true
+            gh release upload "$TAG" WinForge-win-x64.zip WinForge-win-x64.zip.sha256 --clobber
+            gh release edit "$TAG" --notes "$notes" --prerelease
+          else
+            gh release create "$TAG" WinForge-win-x64.zip WinForge-win-x64.zip.sha256 --target "$GITHUB_SHA" --title "Continuous build" --notes "$notes" --prerelease
+          fi
