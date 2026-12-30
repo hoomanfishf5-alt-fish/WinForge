@@ -4,14 +4,14 @@ A Windows 10/11 setup and tweaking tool in C# and WinUI 3, based on the catalog 
 [Chris Titus Tech's WinUtil](https://github.com/ChrisTitusTech/winutil) (snapshot `aae4578`, 21 December 2026).
 Not affiliated with that project.
 
-**Status:** the engine is tested on Linux with a fake registry. The WinUI app code was only checked against
-stand-in UI types: it has not been built against WinUI or run, and nothing has been tried on real Windows.
+**Status:** the Windows build and engine tests pass in GitHub Actions. Nobody has launched the app or
+tried its changes on a real PC yet.
 
 ## Get a build (no Visual Studio needed)
 
-1. Create a GitHub repository and upload the contents of this folder, including `.github`.
-2. Open the **Actions** tab and wait for the `build` workflow.
-3. Download the `WinForge-win-x64` artifact, unzip it on a PC and run `WinForge.exe`.
+1. Open the **Actions** tab, then the latest successful `build` run.
+2. Download the `WinForge-win-x64` artifact (you need to be signed in to GitHub).
+3. Unzip it on a PC and run `WinForge.exe`.
 
 Or locally, with the .NET 10 SDK: `dotnet publish src/WinForge.App -c Release -r win-x64 -p:Platform=x64`
 
