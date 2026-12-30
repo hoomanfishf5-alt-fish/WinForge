@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\config\*.json" LogicalName="config.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\ps\*.ps1" LogicalName="ps.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+</Project>
