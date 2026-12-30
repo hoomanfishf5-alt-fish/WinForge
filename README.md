@@ -1,5 +1,10 @@
 # WinForge
 
+> **Disclaimer:** WinForge is free and open-source utility software made by Claude. Only download the app
+> from [its GitHub repository](https://github.com/hoomanfishf5-alt-fish/WinForge). Scam websites may claim
+> to be the official website. If you paid for WinForge, you may have been scammed and the file may contain
+> a virus. Request a refund!
+
 A Windows 10/11 setup and tweaking tool in C# and WinUI 3, based on the catalog and scripts of
 [Chris Titus Tech's WinUtil](https://github.com/ChrisTitusTech/winutil) (snapshot `aae4578`, 21 December 2026).
 Not affiliated with that project.
